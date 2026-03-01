@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | EduSphere</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page dash-layout">
+    <div class="dynamic-bg dash-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> Edu<span>Sphere</span>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-border-all"></i> Hub</a></li>
+            <li><a href="notebook.html"><i class="fa-solid fa-book-open"></i> Notebook AI</a></li>
+            <li class="active"><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="info">
+                <h4 id="dash-name">Student Name</h4>
+                <span id="dash-class">Pro Member</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+        <header class="dash-header">
+            <h2>Your <span class="gradient-text">Learning Analytics</span></h2>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-download"></i> Download
+                    Report</button>
+            </div>
+        </header>
+
+        <section class="dash-content">
+            <div class="stats-grid">
+                <div class="stat-card glass hover-lift" style="flex-direction: column; align-items: flex-start;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-muted);"><i
+                            class="fa-solid fa-chart-pie" style="color: var(--accent-cyan)"></i> Weekly Course
+                        Completion</h3>
+                    <div style="width: 100%; height: 200px;">
+                        <canvas id="completionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-card glass hover-lift"
+                    style="flex-direction: column; align-items: flex-start; grid-column: span 2;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--text-muted);"><i
+                            class="fa-solid fa-bolt" style="color: #ffbd2e"></i> Focus Retention Score</h3>
+                    <div style="width: 100%; height: 200px;">
+                        <canvas id="focusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                <div class="glass-panel" style="padding: 25px;">
+                    <h3>Recent Milestone Badges</h3>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <div style="text-align: center;">
+                            <div class="stat-icon purple" style="margin: 0 auto 10px;"><i class="fa-solid fa-fire"></i>
+                            </div>
+                            <span style="font-size: 0.85rem; font-weight: 600;">14-Day Streak</span>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="stat-icon cyan" style="margin: 0 auto 10px;"><i
+                                    class="fa-solid fa-book-reader"></i></div>
+                            <span style="font-size: 0.85rem; font-weight: 600;">Bookworm</span>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="stat-icon pink" style="margin: 0 auto 10px;"><i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span style="font-size: 0.85rem; font-weight: 600;">Genius Focus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 25px;">
+                    <h3>Upcoming Due Dates</h3>
+                    <ul style="list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 12px;">
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                            <span><i class="fa-solid fa-flask"
+                                    style="color: var(--accent-cyan); margin-right: 8px;"></i> Physics Mod 4 Quiz</span>
+                            <span
+                                style="background: rgba(255, 0, 127, 0.2); color: var(--accent-pink); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;">Tomorrow</span>
+                        </li>
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                            <span><i class="fa-solid fa-square-root-variable"
+                                    style="color: var(--accent-purple); margin-right: 8px;"></i> Calculus
+                                Assignment</span>
+                            <span
+                                style="background: rgba(0, 240, 255, 0.2); color: var(--accent-cyan); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;">In
+                                3 Days</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Settings Modal (Injectable everywhere) -->
+    <div class="settings-overlay hidden" id="global-settings">
+        <!-- ... omitted for brevity, handled by app.js visually ... -->
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Charts when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            // Doughnut Chart for Completion
+            const ctxPie = document.getElementById('completionChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Remaining'],
+                    datasets: [{
+                        data: [75, 25],
+                        backgroundColor: [
+                            'rgba(0, 240, 255, 0.8)',
+                            'rgba(255, 255, 255, 0.1)'
+                        ],
+                        borderColor: 'transparent',
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Line Chart for Focus
+            const ctxLine = document.getElementById('focusChart').getContext('2d');
+
+            // Create gradient
+            let gradient = ctxLine.createLinearGradient(0, 0, 0, 200);
+            gradient.addColorStop(0, 'rgba(124, 58, 237, 0.5)'); // purple
+            gradient.addColorStop(1, 'rgba(124, 58, 237, 0.0)');
+
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Focus Score (%)',
+                        data: [85, 92, 78, 95, 88, 98, 94],
+                        borderColor: '#7c3aed',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#0284c7',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.5)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.5)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

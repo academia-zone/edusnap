@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom | EduSphere</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="classroom-page">
+    <div class="dynamic-bg classroom-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="classroom-layout">
+        <!-- Top Nav -->
+        <nav class="classroom-nav glass">
+            <a href="dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Exit Class</a>
+            <h2>Advanced Physics: Quantum Realm | <span class="gradient-text">Module 4</span></h2>
+            <div class="status-indicator">
+                <span class="pulsing-dot"></span> Live AI Session
+            </div>
+        </nav>
+
+        <div class="classroom-grid">
+            <!-- Left Area: Main Video Player -->
+            <div class="video-container glass-panel">
+                <!-- Using a dummy placeholder video -->
+                <video id="course-video" autoplay loop muted
+                    poster="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1280&auto=format&fit=crop">
+                    <source
+                        src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-connection-plexus-background-27588-large.mp4"
+                        type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+                <div class="video-controls-overlay">
+                    <div class="focus-hud">
+                        <i class="fa-solid fa-eye"></i> Eye Tracking: Active
+                    </div>
+                    <button id="generate-quiz-btn" class="btn btn-primary"
+                        style="margin-top: 15px; border-radius: 50px; background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); border: none; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Area: AI Interactive Sidebar -->
+            <aside class="ai-sidebar glass-panel">
+                <div class="sidebar-header">
+                    <h3><i class="fa-solid fa-robot"></i> Aura AI Assistant</h3>
+                    <p>Ask anything about this module</p>
+                </div>
+
+                <div class="chat-history" id="chat-history">
+                    <div class="chat-msg ai-msg">
+                        <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="msg-content">Welcome to Module 4! I am tracking your progress. What questions do you
+                            have about the material?</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your question...">
+                    <button id="send-btn" class="btn btn-primary btn-icon"><i
+                            class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- The Focus Check Modal (Forced Engagement) -->
+    <div class="modal-overlay hidden" id="focus-modal">
+        <div class="modal-content glass pop-in">
+            <div class="modal-icon pulse-alert"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2>Focus Check!</h2>
+            <p>To ensure you're paying attention, please answer this quick question based on the last 5 minutes of
+                lecture.</p>
+
+            <div class="question-box">
+                <p><strong>What is the primary particle discussed in this section?</strong></p>
+                <div class="options">
+                    <button class="answer-btn" data-correct="false">A) Electron</button>
+                    <button class="answer-btn" data-correct="true">B) Quark</button>
+                    <button class="answer-btn" data-correct="false">C) Photon</button>
+                    <button class="answer-btn" data-correct="false">D) Neutrino</button>
+                </div>
+            </div>
+
+            <div id="feedback-msg" class="feedback-msg hidden"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

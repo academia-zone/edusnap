@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notebook Hub | EduSphere</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page dash-layout notebook-page">
+    <div class="dynamic-bg bg-books">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> Edu<span>Sphere</span>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="dashboard.html"><i class="fa-solid fa-border-all"></i> Hub</a></li>
+            <li class="active"><a href="notebook.html"><i class="fa-solid fa-book-open"></i> Notebook AI</a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+        <header class="dash-header">
+            <h2>Your <span class="gradient-text">Notebook AI</span> Setup</h2>
+            <div class="header-actions">
+                <input type="file" id="pdf-upload" accept="application/pdf" style="display: none;">
+                <button class="btn btn-outline" onclick="document.getElementById('pdf-upload').click()"><i
+                        class="fa-solid fa-upload"></i> Upload PDF/Doc</button>
+            </div>
+        </header>
+
+        <div class="notebook-layout">
+            <!-- Source Material Section -->
+            <div class="source-panel glass-panel">
+                <h3><i class="fa-solid fa-book"></i> Enrolled Subjects & Sources</h3>
+                <div class="source-list" id="subject-list">
+                    <!-- Populated by JS -->
+                    <p class="text-muted">Loading your registered subjects...</p>
+                </div>
+
+                <div class="upload-area mt-1" id="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag and drop chapter PDFs here to add knowledge.</p>
+                </div>
+
+                <div id="pdf-viewer-container" class="mt-1"
+                    style="display: none; height: 400px; border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border);">
+                    <iframe id="pdf-viewer" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            </div>
+
+            <!-- AI Engine Interface -->
+            <div class="ai-panel glass-panel">
+                <div class="ai-header">
+                    <h3><i class="fa-solid fa-microchip"></i> AI Generation Engine</h3>
+                    <p>Select a subject to automatically generate audio summaries or ask questions directly from the
+                        book. Works exactly like NotebookLM.</p>
+                </div>
+
+                <div class="generation-options">
+                    <button class="btn btn-primary btn-sm"><i class="fa-solid fa-headphones"></i> Generate Audio
+                        Podcast</button>
+                    <button class="btn btn-outline btn-glow btn-sm"><i class="fa-solid fa-video"></i> Create Video
+                        Lesson</button>
+                </div>
+
+                <!-- Chat history with the Book DB -->
+                <div class="chat-history notebook-chat" id="notebook-chat">
+                    <div class="chat-msg ai-msg">
+                        <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="msg-content">Hello! I've indexed your uploaded textbook materials. Do you want me to
+                            summarize the latest chapter or would you like to ask a specific question?</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="notebook-input" placeholder="Ask a question based on your uploaded books...">
+                    <button class="btn btn-primary btn-icon"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Settings Modal (Injectable everywhere) -->
+    <div class="settings-overlay hidden" id="global-settings">
+        <div class="settings-panel glass">
+            <div class="settings-header">
+                <h3><i class="fa-solid fa-gear"></i> Platform Settings</h3>
+                <button class="close-btn" onclick="toggleSettings()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="settings-body">
+                <div class="setting-item">
+                    <span><i class="fa-solid fa-moon"></i> Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span><i class="fa-solid fa-language"></i> Language</span>
+                    <select class="glass-select" id="lang-select">
+                        <option value="en">English</option>
+                        <option value="ur">Urdu (اردو)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userStr = localStorage.getItem('edusphereUser');
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                const list = document.getElementById('subject-list');
+                list.innerHTML = '';
+
+                if (user.subjects && user.subjects.length > 0) {
+                    user.subjects.forEach(sub => {
+                        const div = document.createElement('div');
+                        div.className = 'source-item glass hover-lift';
+                        div.innerHTML = `<i class="fa-solid fa-file-pdf"></i> <span>${sub} Foundation Book</span>`;
+                        list.appendChild(div);
+                    });
+                } else {
+                    list.innerHTML = '<p class="text-muted">No subjects added. Please upload resources.</p>';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
